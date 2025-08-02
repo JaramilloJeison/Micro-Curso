@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso de Química: Gases y sus Propiedades</title>
+    <style>
+        /* Estilos generales */
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2980b9;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 0;
+            margin: 0;
+        }
+        
+        /* Encabezado */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        /* Contenedor principal */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        /* Secciones */
+        section {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--light-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        h3 {
+            color: var(--secondary-color);
+            margin: 1.5rem 0 1rem;
+        }
+        
+        /* Autores */
+        .authors {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .author {
+            background-color: var(--light-color);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        /* Objetivos */
+        .learning-objectives {
+            background-color: #e8f4fc;
+            padding: 1.5rem;
+            border-left: 4px solid var(--primary-color);
+            margin: 1.5rem 0;
+        }
+        
+        .learning-objectives ul {
+            list-style-type: none;
+        }
+        
+        .learning-objectives li {
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .learning-objectives li::before {
+            content: "✓";
+            color: var(--success-color);
+            position: absolute;
+            left: 0;
+        }
+        
+        /* Contenido teórico */
+        .theory-content {
+            margin: 1.5rem 0;
+        }
+        
+        .theory-content p {
+            margin-bottom: 1rem;
+        }
+        
+        /* Ejemplos */
+        .example {
+            background-color: #f9f9f9;
+            border-left: 4px solid var(--warning-color);
+            padding: 1rem;
+            margin: 1.5rem 0;
+            position: relative;
+        }
+        
+        .example-title {
+            font-weight: bold;
+            color: var(--warning-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Tablas */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 0.75rem;
+            text-align: left;
+        }
+        
+        th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        /* Fórmulas */
+        .formula {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #f0f0f0;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 0.5rem 0;
+            font-size: 1.1rem;
+        }
+        
+        /* Diagramas */
+        .diagram {
+            background-color: white;
+            border: 1px solid #ddd;
+            padding: 1rem;
+            margin: 1.5rem auto;
+            text-align: center;
+            max-width: 600px;
+        }
+        
+        .diagram-title {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Botones */
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+            margin: 0.5rem 0;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .btn-show-solution {
+            background-color: var(--warning-color);
+        }
+        
+        .btn-show-solution:hover {
+            background-color: #e67e22;
+        }
+        
+        /* Soluciones */
+        .solution {
+            display: none;
+            background-color: #e8f8f0;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-left: 4px solid var(--success-color);
+        }
+        
+        .solution-title {
+            font-weight: bold;
+            color: var(--success-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Cuestionario */
+        .quiz-question {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .quiz-question p {
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .quiz-options {
+            margin-bottom: 1rem;
+        }
+        
+        .quiz-option {
+            display: block;
+            margin-bottom: 0.5rem;
+            padding: 0.5rem;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+        
+        .quiz-option:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .quiz-option input {
+            margin-right: 0.5rem;
+        }
+        
+        .feedback {
+            display: none;
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            margin-top: 1rem;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .feedback strong {
+            color: var(--dark-color);
+        }
+        
+        /* Resultados */
+        .results {
+            text-align: center;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin: 2rem 0;
+        }
+        
+        .score {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 1rem 0;
+        }
+        
+        .comment {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Notas */
+        .notes {
+            background-color: #fffaf0;
+            border-left: 4px solid #ffd700;
+            padding: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .notes-title {
+            font-weight: bold;
+            color: #daa520;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Gases y sus Propiedades</h1>
+        <p class="subtitle">Un curso completo sobre el comportamiento de los gases, sus variables y las relaciones entre ellas, diseñado para estudiantes de secundaria.</p>
+    </header>
+    
+    <div class="container">
+        <section id="authors">
+            <h2>Autores del Curso</h2>
+            <div class="authors">
+                <span class="author">Angélica María Manrique</span>
+                <span class="author">Andrés Mauricio Baena</span>
+                <span class="author">Jeison Steven Jaramillo</span>
+                <span class="author">Rubén Darío Posada</span>
+            </div>
+        </section>
+        
+        <section id="objectives">
+            <h2>Objetivos de Aprendizaje</h2>
+            <div class="learning-objectives">
+                <p>Al finalizar este curso, serás capaz de:</p>
+                <ul>
+                    <li>Comprender las propiedades fundamentales de los gases</li>
+                    <li>Identificar y definir las variables que describen el estado de un gas</li>
+                    <li>Explicar las relaciones entre presión, volumen, temperatura y cantidad de gas</li>
+                    <li>Aplicar las leyes de los gases para resolver problemas prácticos</li>
+                    <li>Utilizar la ecuación de los gases ideales en diferentes situaciones</li>
+                    <li>Realizar cálculos de conversión entre diferentes unidades de medida</li>
+                    <li>Analizar situaciones cotidianas relacionadas con el comportamiento de los gases</li>
+                </ul>
+            </div>
+        </section>
+        
+        <section id="module1">
+            <h2>Módulo 1: Introducción a los Gases</h2>
+            
+            <div class="theory-content">
+                <h3>¿Qué es un gas?</h3>
+                <p>Un gas es un estado de la materia que no tiene forma ni volumen fijo. A diferencia de los sólidos y líquidos, los gases se expanden para llenar completamente el recipiente que los contiene.</p>
+                
+                <h3>Características de los gases</h3>
+                <ul>
+                    <li><strong>Expansibilidad:</strong> Ocupan todo el volumen disponible</li>
+                    <li><strong>Compresibilidad:</strong> Pueden reducir su volumen al aplicar presión</li>
+                    <li><strong>Baja densidad:</strong> Las moléculas están muy separadas</li>
+                    <li><strong>Difusión:</strong> Se mezclan completamente entre sí</li>
+                    <li><strong>Presión:</strong> Ejercen fuerza sobre las paredes del recipiente</li>
+                </ul>
+                
+                <div class="diagram">
+                    <div class="diagram-title">Representación de las partículas en los estados de la materia</div>
+                    <div style="display: flex; justify-content: space-around; margin: 1rem 0;">
+                        <div style="text-align: center;">
+                            <div style="width: 100px; height: 100px; border: 1px solid #333; display: flex; flex-wrap: wrap; align-content: flex-start;">
+                                <div style="width: 8px; height: 8px; background: #333; margin: 2px; border-radius: 50%;"></div>
+                                <div style="width: 8px; height: 8px; background: #333; margin: 2px; border-radius: 50%;"></div>
+                                <div style="width: 8px; height: 8px; background: #333; margin: 2px; border-radius: 50%;"></div>
+                                <div style="width: 8px; height: 8px; background: #333; margin: 2px; border-radius: 50%;"></div>
+                                <div style="width: 8px; height: 8px; background: #333; margin: 2px; border-radius: 50%;"></div>
+                                <div style="width: 8px; height: 8px; background: #333; margin: 2px; border-radius: 50%;"></div>
+                                <div style="width: 8px; height: 8px; background: #333; margin: 2px; border-radius: 50%;"></div>
+                                <div style="width: 8px; height: 8px; background: #333; margin: 2px; border-radius: 50%;"></div>
+                                <div style="width: 8px; height: 8px; background: #333; margin: 2px; border-radius: 50%;"></div>
+                            </div>
+                            <p>Sólido</p>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="width: 100px; height: 100px; border: 1px solid #333; display: flex; flex-wrap: wrap; align-content: flex-start;">
+                                <div style="width: 8px; height: 8px; background: #333; margin: 4px; border-radius: 50%;"></div>
+                                <div style="width: 8px; height: 8px; background: #333; margin: 4px; border-radius: 50%;"></div>
+                                <div style="width: 8px; height: 8px; background: #333; margin: 4px; border-radius: 50%;"></div>
+                                <div style="width: 8px; height: 8px; background: #333; margin: 4px; border-radius: 50%;"></div>
+                                <div style="width: 8px; height: 8px; background: #333; margin: 4px; border-radius: 50%;"></div>
+                                <div style="width: 8px; height: 8px; background: #333; margin: 4px; border-radius: 50%;"></div>
+                            </div>
+                            <p>Líquido</p>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="width: 100px; height: 100px; border: 1px solid #333; position: relative;">
+                                <div style="width: 8px; height: 8px; background: #333; position: absolute; border-radius: 50%;" id="gas-particle1"></div>
+                                <div style="width: 8px; height: 8px; background: #333; position: absolute; border-radius: 50%;" id="gas-particle2"></div>
+                                <div style="width: 8px; height: 8px; background: #333; position: absolute; border-radius: 50%;" id="gas-particle3"></div>
+                            </div>
+                            <p>Gas</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3>Variables que describen un gas</h3>
+                <p>El estado de un gas se describe completamente mediante cuatro variables:</p>
+                
+                <table>
+                    <tr>
+                        <th>Variable</th>
+                        <th>Símbolo</th>
+                        <th>Definición</th>
+                        <th>Unidades comunes</th>
+                    </tr>
+                    <tr>
+                        <td>Presión</td>
+                        <td>P</td>
+                        <td>Fuerza por unidad de área ejercida por las moléculas del gas</td>
+                        <td>atm, mmHg, kPa, Pa</td>
+                    </tr>
+                    <tr>
+                        <td>Volumen</td>
+                        <td>V</td>
+                        <td>Espacio ocupado por el gas</td>
+                        <td>L, mL, m³</td>
+                    </tr>
+                    <tr>
+                        <td>Temperatura</td>
+                        <td>T</td>
+                        <td>Medida de la energía cinética promedio de las moléculas</td>
+                        <td>K (Kelvin), °C</td>
+                    </tr>
+                    <tr>
+                        <td>Cantidad de sustancia</td>
+                        <td>n</td>
+                        <td>Número de moles de gas</td>
+                        <td>mol</td>
+                    </tr>
+                </table>
+                
+                <div class="notes">
+                    <div class="notes-title">¿Sabías que?</div>
+                    <p>En condiciones normales (1 atm y 0°C), un mol de cualquier gas ocupa aproximadamente 22.4 litros. Esto se conoce como volumen molar estándar.</p>
+                </div>
+            </div>
+            
+            <div class="example">
+                <div class="example-title">Ejemplo 1: Identificación de variables</div>
+                <p>Un globo inflado con helio tiene un volumen de 2.5 L a una presión de 1 atm y una temperatura de 25°C. Identifica cada una de las variables que describen el estado del gas en el globo.</p>
+                <button class="btn btn-show-solution" onclick="toggleSolution('solution1')">Mostrar solución</button>
+                <div class="solution" id="solution1">
+                    <div class="solution-title">Solución:</div>
+                    <p>Las variables que describen el estado del gas son:</p>
+                    <ul>
+                        <li><strong>Presión (P):</strong> 1 atm</li>
+                        <li><strong>Volumen (V):</strong> 2.5 L</li>
+                        <li><strong>Temperatura (T):</strong> 25°C (que equivale a 298 K)</li>
+                        <li><strong>Cantidad de sustancia (n):</strong> No se proporciona directamente, pero podría calcularse si se conoce el tipo de gas (en este caso, helio) y su masa.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section id="module2">
+            <h2>Módulo 2: Relaciones entre las Variables de los Gases</h2>
+            
+            <div class="theory-content">
+                <h3>Leyes de los gases</h3>
+                <p>Las relaciones entre las variables de los gases se describen mediante varias leyes fundamentales:</p>
+                
+                <h4>Ley de Boyle (relación presión-volumen)</h4>
+                <p>Para una cantidad fija de gas a temperatura constante, el volumen es inversamente proporcional a la presión.</p>
+                <div class="formula">P₁V₁ = P₂V₂</div>
+                <p><strong>Aplicación:</strong> Cuando comprimes un globo, reduces su volumen y aumentas la presión del gas en su interior.</p>
+                
+                <h4>Ley de Charles (relación volumen-temperatura)</h4>
+                <p>Para una cantidad fija de gas a presión constante, el volumen es directamente proporcional a la temperatura absoluta (en Kelvin).</p>
+                <div class="formula">V₁/T₁ = V₂/T₂</div>
+                <p><strong>Aplicación:</strong> Cuando calientas un globo, el gas dentro se expande y el globo aumenta su volumen.</p>
+                
+                <h4>Ley de Gay-Lussac (relación presión-temperatura)</h4>
+                <p>Para una cantidad fija de gas a volumen constante, la presión es directamente proporcional a la temperatura absoluta.</p>
+                <div class="formula">P₁/T₁ = P₂/T₂</div>
+                <p><strong>Aplicación:</strong> Cuando calientas una lata de aerosol cerrada, la presión dentro aumenta.</p>
+                
+                <h4>Ley de Avogadro (relación volumen-cantidad)</h4>
+                <p>A presión y temperatura constantes, el volumen de un gas es directamente proporcional al número de moles del gas.</p>
+                <div class="formula">V₁/n₁ = V₂/n₂</div>
+                <p><strong>Aplicación:</strong> Cuando inflas un globo, añades más moles de gas y el volumen aumenta.</p>
+                
+                <div class="diagram">
+                    <div class="diagram-title">Relaciones entre variables de los gases</div>
+                    <div style="text-align: center; margin: 1rem 0;">
+                        <div style="display: inline-block; text-align: left;">
+                            <p>• P↑ V↓ (T constante) - Ley de Boyle</p>
+                            <p>• V↑ T↑ (P constante) - Ley de Charles</p>
+                            <p>• P↑ T↑ (V constante) - Ley de Gay-Lussac</p>
+                            <p>• V↑ n↑ (P y T constantes) - Ley de Avogadro</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="example">
+                <div class="example-title">Ejemplo 2: Aplicación de la Ley de Boyle</div>
+                <p>Un buceador tiene 5 L de aire en sus pulmones a una presión de 1 atm. Si asciende rápidamente a la superficie donde la presión es de 0.8 atm (sin exhalar), ¿cuál será el nuevo volumen de aire en sus pulmones? (Supón temperatura constante)</p>
+                <button class="btn btn-show-solution" onclick="toggleSolution('solution2')">Mostrar solución</button>
+                <div class="solution" id="solution2">
+                    <div class="solution-title">Solución:</div>
+                    <p>Usamos la Ley de Boyle: P₁V₁ = P₂V₂</p>
+                    <p>Datos:</p>
+                    <ul>
+                        <li>P₁ = 1 atm</li>
+                        <li>V₁ = 5 L</li>
+                        <li>P₂ = 0.8 atm</li>
+                        <li>V₂ = ?</li>
+                    </ul>
+                    <p>Reorganizamos la ecuación: V₂ = P₁V₁ / P₂</p>
+                    <p>Sustituimos valores: V₂ = (1 atm × 5 L) / 0.8 atm = 6.25 L</p>
+                    <p><strong>Respuesta:</strong> El nuevo volumen de aire en los pulmones será de 6.25 L.</p>
+                    <p><strong>Nota:</strong> Esta expansión puede ser peligrosa para los buceadores, por eso deben exhalar al ascender.</p>
+                </div>
+            </div>
+            
+            <div class="example">
+                <div class="example-title">Ejemplo 3: Aplicación de la Ley de Charles</div>
+                <p>Un globo meteorológico contiene 150 L de helio a 20°C. ¿Cuál será su volumen cuando ascienda a una altitud donde la temperatura es de -30°C, suponiendo que la presión permanece constante?</p>
+                <button class="btn btn-show-solution" onclick="toggleSolution('solution3')">Mostrar solución</button>
+                <div class="solution" id="solution3">
+                    <div class="solution-title">Solución:</div>
+                    <p>Usamos la Ley de Charles: V₁/T₁ = V₂/T₂</p>
+                    <p>Primero convertimos las temperaturas a Kelvin:</p>
+                    <ul>
+                        <li>T₁ = 20°C + 273 = 293 K</li>
+                        <li>T₂ = -30°C + 273 = 243 K</li>
+                    </ul>
+                    <p>Datos:</p>
+                    <ul>
+                        <li>V₁ = 150 L</li>
+                        <li>T₁ = 293 K</li>
+                        <li>T₂ = 243 K</li>
+                        <li>V₂ = ?</li>
+                    </ul>
+                    <p>Reorganizamos la ecuación: V₂ = V₁ × T₂ / T₁</p>
+                    <p>Sustituimos valores: V₂ = 150 L × 243 K / 293 K ≈ 124.4 L</p>
+                    <p><strong>Respuesta:</strong> El volumen del globo será aproximadamente 124.4 L a -30°C.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="module3">
+            <h2>Módulo 3: Ecuación de los Gases Ideales</h2>
+            
+            <div class="theory-content">
+                <h3>El gas ideal</h3>
+                <p>Un gas ideal es un modelo teórico que simplifica el comportamiento de los gases reales bajo ciertas condiciones. Se basa en las siguientes suposiciones:</p>
+                <ul>
+                    <li>Las moléculas del gas no tienen volumen (son partículas puntuales)</li>
+                    <li>No hay fuerzas de atracción o repulsión entre las moléculas</li>
+                    <li>Los choques entre moléculas son perfectamente elásticos</li>
+                </ul>
+                
+                <p>Aunque ningún gas es perfectamente ideal, muchos gases reales se comportan como ideales a temperaturas altas y presiones bajas.</p>
+                
+                <h3>Ecuación de los gases ideales</h3>
+                <p>La ecuación que relaciona las cuatro variables de estado para un gas ideal es:</p>
+                <div class="formula">PV = nRT</div>
+                <p>Donde:</p>
+                <ul>
+                    <li>P = presión (en atm)</li>
+                    <li>V = volumen (en L)</li>
+                    <li>n = número de moles</li>
+                    <li>T = temperatura (en K)</li>
+                    <li>R = constante universal de los gases = 0.0821 L·atm/(mol·K)</li>
+                </ul>
+                
+                <h3>Unidades y conversiones</h3>
+                <p>Es importante trabajar con las unidades correctas al usar la ecuación de los gases ideales:</p>
+                
+                <table>
+                    <tr>
+                        <th>Variable</th>
+                        <th>Unidad en la ecuación</th>
+                        <th>Conversiones comunes</th>
+                    </tr>
+                    <tr>
+                        <td>Presión (P)</td>
+                        <td>atm</td>
+                        <td>1 atm = 760 mmHg = 101.325 kPa</td>
+                    </tr>
+                    <tr>
+                        <td>Volumen (V)</td>
+                        <td>L</td>
+                        <td>1 L = 1000 mL</td>
+                    </tr>
+                    <tr>
+                        <td>Temperatura (T)</td>
+                        <td>K</td>
+                        <td>K = °C + 273.15</td>
+                    </tr>
+                    <tr>
+                        <td>Cantidad (n)</td>
+                        <td>mol</td>
+                        <td>1 mol = 6.022 × 10²³ partículas</td>
+                    </tr>
+                </table>
+                
+                <div class="notes">
+                    <div class="notes-title">Recuerda:</div>
+                    <p>Siempre debes convertir la temperatura a Kelvin cuando trabajes con las leyes de los gases o la ecuación de los gases ideales.</p>
+                </div>
+            </div>
+            
+            <div class="example">
+                <div class="example-title">Ejemplo 4: Cálculo de moles usando la ecuación de los gases ideales</div>
+                <p>¿Cuántos moles de oxígeno hay en un tanque de 10 L a 25°C y 2 atm de presión?</p>
+                <button class="btn btn-show-solution" onclick="toggleSolution('solution4')">Mostrar solución</button>
+                <div class="solution" id="solution4">
+                    <div class="solution-title">Solución:</div>
+                    <p>Usamos la ecuación de los gases ideales: PV = nRT</p>
+                    <p>Primero convertimos la temperatura a Kelvin: T = 25°C + 273 = 298 K</p>
+                    <p>Reorganizamos la ecuación para despejar n: n = PV / RT</p>
+                    <p>Sustituimos valores:</p>
+                    <p>n = (2 atm × 10 L) / (0.0821 L·atm/(mol·K) × 298 K)</p>
+                    <p>n = 20 / 24.4658 ≈ 0.817 moles</p>
+                    <p><strong>Respuesta:</strong> Hay aproximadamente 0.817 moles de oxígeno en el tanque.</p>
+                </div>
+            </div>
+            
+            <div class="example">
+                <div class="example-title">Ejemplo 5: Cálculo de presión usando la ecuación de los gases ideales</div>
+                <p>Un globo contiene 0.5 moles de helio a 25°C con un volumen de 12 L. ¿Cuál es la presión del gas dentro del globo?</p>
+                <button class="btn btn-show-solution" onclick="toggleSolution('solution5')">Mostrar solución</button>
+                <div class="solution" id="solution5">
+                    <div class="solution-title">Solución:</div>
+                    <p>Usamos la ecuación de los gases ideales: PV = nRT</p>
+                    <p>Primero convertimos la temperatura a Kelvin: T = 25°C + 273 = 298 K</p>
+                    <p>Reorganizamos la ecuación para despejar P: P = nRT / V</p>
+                    <p>Sustituimos valores:</p>
+                    <p>P = (0.5 mol × 0.0821 L·atm/(mol·K) × 298 K) / 12 L</p>
+                    <p>P = 12.2329 / 12 ≈ 1.019 atm</p>
+                    <p><strong>Respuesta:</strong> La presión dentro del globo es aproximadamente 1.02 atm.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="evaluation">
+            <h2>Evaluación Formativa</h2>
+            <p>Responde las siguientes preguntas de selección múltiple. Al finalizar, podrás ver tus resultados y recibir retroalimentación.</p>
+            
+            <form id="quiz-form">
+                <div class="quiz-question">
+                    <p><strong>1. ¿Cuál de las siguientes NO es una propiedad característica de los gases?</strong></p>
+                    <div class="quiz-options">
+                        <label class="quiz-option"><input type="radio" name="q1" value="a"> A) Alta compresibilidad</label>
+                        <label class="quiz-option"><input type="radio" name="q1" value="b"> B) Forma y volumen definidos</label>
+                        <label class="quiz-option"><input type="radio" name="q1" value="c"> C) Capacidad de difusión</label>
+                        <label class="quiz-option"><input type="radio" name="q1" value="d"> D) Expansibilidad</label>
+                    </div>
+                    <div class="feedback" id="feedback-q1">
+                        <strong>Respuesta correcta:</strong> B) Forma y volumen definidos<br>
+                        <strong>Explicación:</strong> Los gases no tienen forma ni volumen definidos, se expanden para llenar todo el recipiente que los contiene. Esta es una propiedad de los sólidos, no de los gases.<br>
+                        <strong>Para repasar:</strong> Ver sección "¿Qué es un gas?" en el Módulo 1.
+                    </div>
+                </div>
+                
+                <div class="quiz-question">
+                    <p><strong>2. Según la Ley de Boyle, si la presión de un gas aumenta al doble mientras la temperatura se mantiene constante, ¿qué ocurre con el volumen?</strong></p>
+                    <div class="quiz-options">
+                        <label class="quiz-option"><input type="radio" name="q2" value="a"> A) Aumenta al doble</label>
+                        <label class="quiz-option"><input type="radio" name="q2" value="b"> B) Disminuye a la mitad</label>
+                        <label class="quiz-option"><input type="radio" name="q2" value="c"> C) Permanece igual</label>
+                        <label class="quiz-option"><input type="radio" name="q2" value="d"> D) Aumenta cuatro veces</label>
+                    </div>
+                    <div class="feedback" id="feedback-q2">
+                        <strong>Respuesta correcta:</strong> B) Disminuye a la mitad<br>
+                        <strong>Explicación:</strong> La Ley de Boyle establece que presión y volumen son inversamente proporcionales a temperatura constante. Si la presión aumenta al doble, el volumen debe disminuir a la mitad para mantener la igualdad P₁V₁ = P₂V₂.<br>
+                        <strong>Para repasar:</strong> Ver sección "Ley de Boyle" en el Módulo 2.
+                    </div>
+                </div>
+                
+                <div class="quiz-question">
+                    <p><strong>3. ¿Qué temperatura en Celsius corresponde a 300 K?</strong></p>
+                    <div class="quiz-options">
+                        <label class="quiz-option"><input type="radio" name="q3" value="a"> A) 573°C</label>
+                        <label class="quiz-option"><input type="radio" name="q3" value="b"> B) 27°C</label>
+                        <label class="quiz-option"><input type="radio" name="q3" value="c"> C) -27°C</label>
+                        <label class="quiz-option"><input type="radio" name="q3" value="d"> D) 300°C</label>
+                    </div>
+                    <div class="feedback" id="feedback-q3">
+                        <strong>Respuesta correcta:</strong> B) 27°C<br>
+                        <strong>Explicación:</strong> Para convertir de Kelvin a Celsius, restamos 273: 300 K - 273 = 27°C. Es un error común olvidar que 0 K = -273°C, no 0°C.<br>
+                        <strong>Para repasar:</strong> Ver tabla de "Unidades y conversiones" en el Módulo 3.
+                    </div>
+                </div>
+                
+                <div class="quiz-question">
+                    <p><strong>4. Según la Ley de Charles, si el volumen de un gas aumenta, ¿qué ocurre con su temperatura (a presión constante)?</strong></p>
+                    <div class="quiz-options">
+                        <label class="quiz-option"><input type="radio" name="q4" value="a"> A) Disminuye</label>
+                        <label class="quiz-option"><input type="radio" name="q4" value="b"> B) Aumenta</label>
+                        <label class="quiz-option"><input type="radio" name="q4" value="c"> C) Permanece igual</label>
+                        <label class="quiz-option"><input type="radio" name="q4" value="d"> D) Primero aumenta y luego disminuye</label>
+                    </div>
+                    <div class="feedback" id="feedback-q4">
+                        <strong>Respuesta correcta:</strong> B) Aumenta<br>
+                        <strong>Explicación:</strong> La Ley de Charles establece que volumen y temperatura son directamente proporcionales a presión constante. Si el volumen aumenta, la temperatura también debe aumentar.<br>
+                        <strong>Para repasar:</strong> Ver sección "Ley de Charles" en el Módulo 2.
+                    </div>
+                </div>
+                
+                <div class="quiz-question">
+                    <p><strong>5. ¿Cuál es el valor de la constante universal de los gases (R) en las unidades L·atm/(mol·K)?</strong></p>
+                    <div class="quiz-options">
+                        <label class="quiz-option"><input type="radio" name="q5" value="a"> A) 8.314</label>
+                        <label class="quiz-option"><input type="radio" name="q5" value="b"> B) 0.0821</label>
+                        <label class="quiz-option"><input type="radio" name="q5" value="c"> C) 62.36</label>
+                        <label class="quiz-option"><input type="radio" name="q5" value="d"> D) 1.987</label>
+                    </div>
+                    <div class="feedback" id="feedback-q5">
+                        <strong>Respuesta correcta:</strong> B) 0.0821<br>
+                        <strong>Explicación:</strong> La constante R tiene diferentes valores según las unidades utilizadas. Para presión en atm, volumen en L, temperatura en K y cantidad en mol, R = 0.0821 L·atm/(mol·K).<br>
+                        <strong>Para repasar:</strong> Ver sección "Ecuación de los gases ideales" en el Módulo 3.
+                    </div>
+                </div>
+                
+                <div class="quiz-question">
+                    <p><strong>6. Un gas ocupa 2 L a 1 atm de presión. Si la presión aumenta a 4 atm (temperatura constante), ¿cuál será el nuevo volumen?</strong></p>
+                    <div class="quiz-options">
+                        <label class="quiz-option"><input type="radio" name="q6" value="a"> A) 8 L</label>
+                        <label class="quiz-option"><input type="radio" name="q6" value="b"> B) 2 L</label>
+                        <label class="quiz-option"><input type="radio" name="q6" value="c"> C) 0.5 L</label>
+                        <label class="quiz-option"><input type="radio" name="q6" value="d"> D) 4 L</label>
+                    </div>
+                    <div class="feedback" id="feedback-q6">
+                        <strong>Respuesta correcta:</strong> C) 0.5 L<br>
+                        <strong>Explicación:</strong> Usando la Ley de Boyle: P₁V₁ = P₂V₂ → (1 atm)(2 L) = (4 atm)(V₂) → V₂ = 2/4 = 0.5 L. La presión y el volumen son inversamente proporcionales.<br>
+                        <strong>Para repasar:</strong> Ver Ejemplo 2 en el Módulo 2.
+                    </div>
+                </div>
+                
+                <div class="quiz-question">
+                    <p><strong>7. ¿Cuál de las siguientes condiciones favorece el comportamiento de un gas real como gas ideal?</strong></p>
+                    <div class="quiz-options">
+                        <label class="quiz-option"><input type="radio" name="q7" value="a"> A) Alta presión y baja temperatura</label>
+                        <label class="quiz-option"><input type="radio" name="q7" value="b"> B) Baja presión y alta temperatura</label>
+                        <label class="quiz-option"><input type="radio" name="q7" value="c"> C) Alta presión y alta temperatura</label>
+                        <label class="quiz-option"><input type="radio" name="q7" value="d"> D) Baja presión y baja temperatura</label>
+                    </div>
+                    <div class="feedback" id="feedback-q7">
+                        <strong>Respuesta correcta:</strong> B) Baja presión y alta temperatura<br>
+                        <strong>Explicación:</strong> A bajas presiones, las moléculas están muy separadas (volumen molecular despreciable). A altas temperaturas, la energía cinética es mucho mayor que las fuerzas intermoleculares. Ambas condiciones hacen que el gas se comporte más idealmente.<br>
+                        <strong>Para repasar:</strong> Ver sección "El gas ideal" en el Módulo 3.
+                    </div>
+                </div>
+                
+                <div class="quiz-question">
+                    <p><strong>8. ¿Cuántos moles de gas hay en 11.2 L de un gas a 0°C y 1 atm de presión?</strong></p>
+                    <div class="quiz-options">
+                        <label class="quiz-option"><input type="radio" name="q8" value="a"> A) 0.5 mol</label>
+                        <label class="quiz-option"><input type="radio" name="q8" value="b"> B) 1 mol</label>
+                        <label class="quiz-option"><input type="radio" name="q8" value="c"> C) 2 mol</label>
+                        <label class="quiz-option"><input type="radio" name="q8" value="d"> D) 22.4 mol</label>
+                    </div>
+                    <div class="feedback" id="feedback-q8">
+                        <strong>Respuesta correcta:</strong> A) 0.5 mol<br>
+                        <strong>Explicación:</strong> En condiciones estándar (0°C y 1 atm), 1 mol de gas ideal ocupa 22.4 L. Por tanto, 11.2 L corresponden a 0.5 mol. También se puede calcular con PV = nRT.<br>
+                        <strong>Para repasar:</strong> Ver nota "¿Sabías que?" en el Módulo 1 y Ejemplo 4 en el Módulo 3.
+                    </div>
+                </div>
+                
+                <div class="quiz-question">
+                    <p><strong>9. Si la temperatura de un gas en un recipiente rígido aumenta de 25°C a 50°C, ¿qué ocurre con la presión del gas?</strong></p>
+                    <div class="quiz-options">
+                        <label class="quiz-option"><input type="radio" name="q9" value="a"> A) Disminuye a la mitad</label>
+                        <label class="quiz-option"><input type="radio" name="q9" value="b"> B) Aumenta, pero no al doble</label>
+                        <label class="quiz-option"><input type="radio" name="q9" value="c"> C) Permanece igual</label>
+                        <label class="quiz-option"><input type="radio" name="q9" value="d"> D) Aumenta al doble</label>
+                    </div>
+                    <div class="feedback" id="feedback-q9">
+                        <strong>Respuesta correcta:</strong> B) Aumenta, pero no al doble<br>
+                        <strong>Explicación:</strong> Según la Ley de Gay-Lussac, P/T es constante. Convertimos a Kelvin: 25°C = 298 K, 50°C = 323 K. La relación es 323/298 ≈ 1.08, por lo que la presión aumenta aproximadamente un 8%, no al doble.<br>
+                        <strong>Para repasar:</strong> Ver sección "Ley de Gay-Lussac" en el Módulo 2.
+                    </div>
+                </div>
+                
+                <div class="quiz-question">
+                    <p><strong>10. ¿Cuál es la presión (en atm) de 0.2 moles de un gas a 27°C en un recipiente de 4.1 L?</strong></p>
+                    <div class="quiz-options">
+                        <label class="quiz-option"><input type="radio" name="q10" value="a"> A) 0.5 atm</label>
+                        <label class="quiz-option"><input type="radio" name="q10" value="b"> B) 1.2 atm</label>
+                        <label class="quiz-option"><input type="radio" name="q10" value="c"> C) 2.4 atm</label>
+                        <label class="quiz-option"><input type="radio" name="q10" value="d"> D) 3.6 atm</label>
+                    </div>
+                    <div class="feedback" id="feedback-q10">
+                        <strong>Respuesta correcta:</strong> B) 1.2 atm<br>
+                        <strong>Explicación:</strong> Usamos PV = nRT. T = 27°C + 273 = 300 K. P = (0.2 mol × 0.0821 L·atm/(mol·K) × 300 K) / 4.1 L = 4.926 / 4.1 ≈ 1.2 atm.<br>
+                        <strong>Para repasar:</strong> Ver Ejemplo 5 en el Módulo 3.
+                    </div>
+                </div>
+                
+                <button type="button" class="btn" onclick="calculateScore()">Calificar</button>
+                <button type="reset" class="btn" style="background-color: #95a5a6;">Limpiar</button>
+            </form>
+            
+            <div class="results" id="results" style="display: none;">
+                <h3>Resultados de la Evaluación</h3>
+                <div class="score" id="score"></div>
+                <div class="comment" id="comment"></div>
+                <p>Revisa las retroalimentaciones en cada pregunta para entender tus errores y repasar los conceptos.</p>
+            </div>
+        </section>
+        
+        <section id="final-notes">
+            <h2>Reflexiones Finales</h2>
+            <p>El estudio de los gases es fundamental en química y tiene numerosas aplicaciones en la vida cotidiana y en la industria. Desde los globos que flotan hasta los sistemas de respiración de los buceadores, los principios que has aprendido en este curso explican muchos fenómenos que nos rodean.</p>
+            
+            <div class="notes">
+                <div class="notes-title">Para seguir aprendiendo:</div>
+                <p>Te recomendamos explorar estos temas relacionados:</p>
+                <ul>
+                    <li>Ley de Dalton de las presiones parciales</li>
+                    <li>Desviaciones del comportamiento ideal</li>
+                    <li>Aplicaciones industriales de los gases (refrigeración, neumática, etc.)</li>
+                    <li>Gases en la atmósfera y su relación con el clima</li>
+                </ul>
+            </div>
+            
+            <p>¡Felicidades por completar este curso! Sigue practicando con más ejercicios para consolidar tu comprensión de los gases y sus propiedades.</p>
+        </section>
+    </div>
+    
+    <script>
+        // Función para mostrar/ocultar soluciones
+        function toggleSolution(id) {
+            const solution = document.getElementById(id);
+            if (solution.style.display === 'block') {
+                solution.style.display = 'none';
+                event.target.textContent = 'Mostrar solución';
+            } else {
+                solution.style.display = 'block';
+                event.target.textContent = 'Ocultar solución';
+            }
+        }
+        
+        // Función para calcular el puntaje del cuestionario
+        function calculateScore() {
+            const correctAnswers = {
+                q1: 'b',
+                q2: 'b',
+                q3: 'b',
+                q4: 'b',
+                q5: 'b',
+                q6: 'c',
+                q7: 'b',
+                q8: 'a',
+                q9: 'b',
+                q10: 'b'
+            };
+            
+            let score = 0;
+            
+            // Verificar respuestas y mostrar retroalimentación
+            for (let i = 1; i <= 10; i++) {
+                const questionName = 'q' + i;
+                const selectedOption = document.querySelector(`input[name="${questionName}"]:checked`);
+                
+                if (selectedOption) {
+                    const feedback = document.getElementById(`feedback-${questionName}`);
+                    feedback.style.display = 'block';
+                    
+                    if (selectedOption.value === correctAnswers[questionName]) {
+                        score++;
+                    }
+                }
+            }
+            
+            // Mostrar resultados
+            const resultsDiv = document.getElementById('results');
+            const scoreDiv = document.getElementById('score');
+            const commentDiv = document.getElementById('comment');
+            
+            resultsDiv.style.display = 'block';
+            scoreDiv.textContent = `Puntuación: ${score}/10`;
+            
+            // Comentario según el desempeño
+            if (score >= 9) {
+                commentDiv.textContent = '¡Excelente! Dominas los conceptos fundamentales sobre gases.';
+            } else if (score >= 7) {
+                commentDiv.textContent = '¡Buen trabajo! Tienes un buen entendimiento, pero hay algunos conceptos para repasar.';
+            } else if (score >= 5) {
+                commentDiv.textContent = 'Aprobado. Sería beneficioso repasar algunos temas para fortalecer tu comprensión.';
+            } else {
+                commentDiv.textContent = 'Necesitas repasar los conceptos principales. Revisa las retroalimentaciones y vuelve a estudiar los módulos.';
+            }
+            
+            // Desplazarse a los resultados
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Animación simple para las partículas de gas
+        function animateGasParticles() {
+            const particles = ['gas-particle1', 'gas-particle2', 'gas-particle3'];
+            
+            particles.forEach((id, index) => {
+                const particle = document.getElementById(id);
+                if (particle) {
+                    // Posición inicial aleatoria
+                    let x = Math.random() * 90;
+                    let y = Math.random() * 90;
+                    let xSpeed = (Math.random() * 2) + 0.5;
+                    let ySpeed = (Math.random() * 2) + 0.5;
+                    
+                    // Dirección aleatoria
+                    if (Math.random() > 0.5) xSpeed *= -1;
+                    if (Math.random() > 0.5) ySpeed *= -1;
+                    
+                    // Retardo diferente para cada partícula
+                    setTimeout(() => {
+                        setInterval(() => {
+                            x += xSpeed;
+                            y += ySpeed;
+                            
+                            // Rebotar en los bordes
+                            if (x <= 0 || x >= 90) xSpeed *= -1;
+                            if (y <= 0 || y >= 90) ySpeed *= -1;
+                            
+                            // Aplicar nueva posición
+                            particle.style.left = x + '%';
+                            particle.style.top = y + '%';
+                        }, 50);
+                    }, index * 300);
+                }
+            });
+        }
+        
+        // Iniciar animación cuando la página cargue
+        window.onload = animateGasParticles;
+    </script>
+</body>
+</html>
